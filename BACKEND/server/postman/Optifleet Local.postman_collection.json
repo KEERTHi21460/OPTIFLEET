@@ -1,0 +1,214 @@
+{
+  "info": {
+    "_postman_id": "019a35f5-37ef-7a10-bf23-3d9960c0f474",
+    "name": "Optifleet - Local API",
+    "description": "Vehicle requests for the same local API used by the web app. Set clientId and role to the values for the web account, then rerun Get vehicles to read current database data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Get vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-client-id",
+                "value": "{{clientId}}"
+              },
+              {
+                "key": "x-role",
+                "value": "{{role}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get vehicle by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-client-id",
+                "value": "{{clientId}}"
+              },
+              {
+                "key": "x-role",
+                "value": "{{role}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{{vehicleId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.vehicle && response.vehicle.id) {",
+                  "        pm.collectionVariables.set('vehicleId', response.vehicle.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-client-id",
+                "value": "{{clientId}}"
+              },
+              {
+                "key": "x-role",
+                "value": "{{role}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNo\": \"REPLACE_ME\",\n  \"dateOfRegistration\": \"2026-01-01\",\n  \"registrationValidity\": \"2027-01-01\",\n  \"chassisNumber\": \"REPLACEWITH17CHAS\",\n  \"engineNumber\": \"REPLACE_ME\",\n  \"ownerName\": \"REPLACE_ME\",\n  \"vehicleMake\": \"REPLACE_ME\",\n  \"vehicleModel\": \"REPLACE_ME\",\n  \"manufacturingDate\": \"2025-01-01\",\n  \"fuelType\": \"Diesel\",\n  \"insuranceNumber\": \"REPLACE_ME\",\n  \"insuranceDate\": \"2027-01-01\",\n  \"lastPucDate\": null,\n  \"pucDueOn\": null,\n  \"photo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-client-id",
+                "value": "{{clientId}}"
+              },
+              {
+                "key": "x-role",
+                "value": "{{role}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNo\": \"REPLACE_ME\",\n  \"dateOfRegistration\": \"2026-01-01\",\n  \"registrationValidity\": \"2027-01-01\",\n  \"chassisNumber\": \"REPLACEWITH17CHAS\",\n  \"engineNumber\": \"REPLACE_ME\",\n  \"ownerName\": \"REPLACE_ME\",\n  \"vehicleMake\": \"REPLACE_ME\",\n  \"vehicleModel\": \"REPLACE_ME\",\n  \"manufacturingDate\": \"2025-01-01\",\n  \"fuelType\": \"Diesel\",\n  \"insuranceNumber\": \"REPLACE_ME\",\n  \"insuranceDate\": \"2027-01-01\",\n  \"lastPucDate\": null,\n  \"pucDueOn\": null,\n  \"photo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{{vehicleId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete vehicle",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-client-id",
+                "value": "{{clientId}}"
+              },
+              {
+                "key": "x-role",
+                "value": "{{role}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "{{vehicleId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "role",
+      "value": ""
+    },
+    {
+      "key": "vehicleId",
+      "value": ""
+    }
+  ]
+}
